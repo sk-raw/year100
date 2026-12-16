@@ -11,10 +11,8 @@ permission.innerHTML = `
 <dialog id="entry" aria-labelledby="entryTitle" aria-describedby="entryInfo">
  <small>YEAR100 / 2026</small>
  <h2 id="entryTitle">Başlamadan önce</h2>
- <p id="entryInfo">Mezuniyet projesine katılmak ister misin? İzin verirsen bu sayfada indirme veya paylaşma düğmesine her bastığında adın ve 100 yanıtın otomatik olarak YEAR100 yöneticisine gönderilir. Test kayıtları en fazla 24 saat tutulur.</p>
- <p>Tercihini sonuç kartından değiştirebilirsin.</p>
- <button id="join">İzin ver ve katıl</button>
- <button id="privateMode" autofocus>Yanıt göndermeden devam et</button>
+ <p id="entryInfo">"<3"</p>
+ <button id="join">devam et</button>
 </dialog>
 <button id="preference" aria-haspopup="dialog"></button>
 <div role="status"></div>`;
