@@ -12,7 +12,7 @@ permission.innerHTML = `
  <small>YEAR100 / 2026</small>
  <h2 id="entryTitle">Başlamadan önce</h2>
  <p id="entryInfo">...</p>
- <button id="join">İzin ver ve devam et</button>
+ <button id="join">devam et</button>
  <button id="privateMode" autofocus>...</button>
 </dialog>
 <button id="preference" aria-haspopup="dialog">Gönderim tercihi</button>
