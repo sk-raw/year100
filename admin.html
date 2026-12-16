@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>YEAR100 · Yönetici paneli</title>
+<style>
+body{margin:40px auto;padding:0 20px;max-width:820px;color:#f6f5ff;background:#10111c;font:16px/1.55 system-ui}
+b,h2{color:#c7aeff}p{color:#cac6db}
+button,input::file-selector-button,select{cursor:pointer;border:none;padding:12px;border-radius:12px;background:#c7aeff;color:#18132a;font-weight:bold}
+input,select{max-width:100%;margin:8px 0}
+details{background:#202135;border-radius:18px;padding:16px;margin:16px 0}
+summary{font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+li{padding:8px 0;border-bottom:1px solid #37384d}
+</style>
+<b>YEAR100 / 2026</b>
+<h1>Yanıt paneli</h1>
+<p>Katılımcıların sana gönderdiği JSON dosyalarını seç. Dosyalar yalnızca bu sekmede açılır.</p>
+<input id="files" type="file" accept=".json" multiple aria-label="Yanıt dosyaları">
+<button id="clear">Temizle</button>
+<p id="status" role="status"></p>
+<div id="results"></div>
+<script>
+const files=document.querySelector('#files'), results=document.querySelector('#results');
+const info=document.querySelector('#status');
+let batch=0;
+function clearPanel(){
+ batch++;
+ files.value='';
+ results.replaceChildren();
+ info.textContent='';
+}
+document.querySelector('#clear').onclick=clearPanel;
+files.onchange=async()=>{
+ const list=Array.from(files.files);
+ clearPanel();
+ const current=batch;
+ let errors=0;
+ for(const file of list){
+  try{
+   if(file.size>100000) throw Error();
+   const {version,name,answers}=JSON.parse(await file.text());
+   if(current!==batch)return;
+   if(version!=='YEAR100-2026'||typeof name!=='string'||!name.trim()||name.length>48||
+    !Array.isArray(answers)||answers.length!==100||
+    !answers.every(a=>typeof a.question==='string'&&typeof a.category==='string'&&typeof a.checked==='boolean'))throw Error();
+   const panel=document.createElement('details');
+   function add(tag,text){
+    const el=document.createElement(tag);
+    el.textContent=text;
+    panel.append(el);
+    return el;
+   }
+   add('summary',name+' · '+answers.filter(a=>a.checked).length+' / 100');
+   let category,ul;
+   for(const a of answers){
+    if(category!==a.category){
+     category=a.category;
+     add('h2',category);
+     ul=add('ul','');
+    }
+    const li=document.createElement('li');
+    li.textContent=(a.checked?'✓ İşaretli — ':'○ İşaretlenmedi — ')+a.question;
+    ul.append(li);
+   }
+   results.append(panel);
+  }catch{errors++}
+ }
+ if(current===batch)info.textContent=results.childElementCount+' dosya açıldı. '+errors+' geçersiz dosya.';
+};
+</script>
+</html>
