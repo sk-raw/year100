@@ -13,7 +13,7 @@ permission.innerHTML = `
  <h2 id="entryTitle">Senin Yılın</h2>
  <p id="entryInfo">...</p>
  <button id="join">devam et</button>
- <button id="privateMode" autofocus>...</button>
+ <button id="privateMode" autofocus>çık</button>
 </dialog>
 <button id="preference" aria-haspopup="dialog">.</button>
 <div role="status"></div>`;
@@ -53,6 +53,6 @@ async function submitApproved(){
   if(response.status===429){notice.textContent='<3';return}
   if(response.status!==201)throw Error();
   notice.textContent='<3';
-  setTimeout(()=>{if(notice.textContent==='Yanıtların gönderildi.')notice.textContent=''},3000);
+  setTimeout(()=>{if(notice.textContent==='<3')notice.textContent=''},3000);
  }catch{notice.textContent='<3'}
 }
