@@ -3,71 +3,72 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>YEAR100 · Yönetici paneli</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; form-action 'none'; base-uri 'none'">
+<title>YEAR100 · Yönetici girişi</title>
 <style>
-body{margin:40px auto;padding:0 20px;max-width:820px;color:#f6f5ff;background:#10111c;font:16px/1.55 system-ui}
-b,h2{color:#c7aeff}p{color:#cac6db}
-button,input::file-selector-button,select{cursor:pointer;border:none;padding:12px;border-radius:12px;background:#c7aeff;color:#18132a;font-weight:bold}
-input,select{max-width:100%;margin:8px 0}
-details{background:#202135;border-radius:18px;padding:16px;margin:16px 0}
-summary{font-weight:700;cursor:pointer;overflow-wrap:anywhere}
-li{padding:8px 0;border-bottom:1px solid #37384d}
+*{box-sizing:border-box}
+body{margin:0;background:#10111c;color:#faf8ff;font:16px system-ui}
+form{width:min(410px,92%);margin:15vh auto;padding:30px;background:#1e1e32;border:1px solid #393650;border-radius:24px}
+b{color:#c7aeff;letter-spacing:2px}
+input,button{padding:14px;border-radius:12px;font:inherit}
+input{display:block;margin:8px 0 20px;width:100%;color:white;background:#10111c;border:1px solid #696184}
+button{border:0;background:#c7aeff;color:#171229;font-weight:700;cursor:pointer}
+form button{width:100%}
+p{color:#ffbdaf}
+iframe{width:100%;height:calc(100dvh - 76px);border:none;display:block}
+#lock{margin:12px}
 </style>
-<b>YEAR100 / 2026</b>
-<h1>Yanıt paneli</h1>
-<p>Katılımcıların sana gönderdiği JSON dosyalarını seç. Dosyalar yalnızca bu sekmede açılır.</p>
-<input id="files" type="file" accept=".json" multiple aria-label="Yanıt dosyaları">
-<button id="clear">Temizle</button>
-<p id="status" role="status"></p>
-<div id="results"></div>
+<form method="post">
+<b>YEAR100</b>
+<h1>Yönetici girişi</h1>
+<label>Parola<input type="password" autocomplete="current-password" required></label>
+<button>Paneli aç</button>
+<p role="alert"></p>
+</form>
+<main hidden><button id="lock">Paneli kilitle</button></main>
 <script>
-const files=document.querySelector('#files'), results=document.querySelector('#results');
-const info=document.querySelector('#status');
-let batch=0;
-function clearPanel(){
- batch++;
- files.value='';
- results.replaceChildren();
- info.textContent='';
+const payload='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';
+const form=document.querySelector('form'), field=form.querySelector('input');
+const panel=document.querySelector('main'), message=form.querySelector('p');
+let epoch=0;
+function lock(){
+ epoch++;
+ panel.querySelector('iframe')?.remove();
+ panel.hidden=true;
+ form.hidden=false;
+ field.value='';
+ message.textContent='';
 }
-document.querySelector('#clear').onclick=clearPanel;
-files.onchange=async()=>{
- const list=Array.from(files.files);
- clearPanel();
- const current=batch;
- let errors=0;
- for(const file of list){
-  try{
-   if(file.size>100000) throw Error();
-   const {version,name,answers}=JSON.parse(await file.text());
-   if(current!==batch)return;
-   if(version!=='YEAR100-2026'||typeof name!=='string'||!name.trim()||name.length>48||
-    !Array.isArray(answers)||answers.length!==100||
-    !answers.every(a=>typeof a.question==='string'&&typeof a.category==='string'&&typeof a.checked==='boolean'))throw Error();
-   const panel=document.createElement('details');
-   function add(tag,text){
-    const el=document.createElement(tag);
-    el.textContent=text;
-    panel.append(el);
-    return el;
-   }
-   add('summary',name+' · '+answers.filter(a=>a.checked).length+' / 100');
-   let category,ul;
-   for(const a of answers){
-    if(category!==a.category){
-     category=a.category;
-     add('h2',category);
-     ul=add('ul','');
-    }
-    const li=document.createElement('li');
-    li.textContent=(a.checked?'✓ İşaretli — ':'○ İşaretlenmedi — ')+a.question;
-    ul.append(li);
-   }
-   results.append(panel);
-  }catch{errors++}
+document.querySelector('#lock').onclick=lock;
+window.addEventListener('pagehide',lock);
+form.onsubmit=async event=>{
+ event.preventDefault();
+ const attempt=++epoch;
+ const button=form.querySelector('button');
+ button.disabled=true;
+ message.textContent='';
+ try{
+  const bytes=Uint8Array.from(atob(payload),v=>v.charCodeAt(0));
+  const raw=new TextEncoder().encode(field.value);
+  field.value='';
+  const material=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({
+   name:'PBKDF2',salt:bytes.slice(0,16),iterations:600000,hash:'SHA-256'
+  },material,{name:'AES-GCM',length:256},false,['decrypt']);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},key,bytes.slice(28));
+  if(attempt!==epoch)return;
+  const frame=document.createElement('iframe');
+  frame.title='Yanıt paneli';
+  frame.setAttribute('sandbox','allow-scripts');
+  frame.srcdoc=new TextDecoder().decode(plain);
+  panel.append(frame);
+  form.hidden=true;
+  panel.hidden=false;
+ }catch{
+  message.textContent=crypto.subtle?'Parola yanlış veya panel açılamadı.':'Güvenli HTTPS bağlantısı gerekiyor.';
+  field.focus();
+ }finally{
+  button.disabled=false;
  }
- if(current===batch)info.textContent=results.childElementCount+' dosya açıldı. '+errors+' geçersiz dosya.';
 };
-</script>
-</html>
+</script></html>
