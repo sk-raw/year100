@@ -1,4 +1,137 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YEAR100 — 2026</title><style>*{box-sizing:border-box}body{margin:0;background:#101018;color:#f9f7ff;font:16px system-ui,sans-serif}main{max-width:680px;margin:auto;padding:24px 18px 64px}header{display:flex;justify-content:space-between;align-items:center;font-weight:900;letter-spacing:2px}small{color:#aaa6bb}h1{font-size:clamp(44px,10vw,76px);line-height:.95;margin:34px 0 12px;letter-spacing:-4px}h1 span{color:#c5a6ff}.hero{background:linear-gradient(135deg,#302057,#1b1831);padding:24px;border-radius:28px;margin:24px 0} .score{font-size:64px;font-weight:900;letter-spacing:-4px}.score small{font-size:22px;letter-spacing:0}progress{width:100%;height:12px;accent-color:#c5a6ff}button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:14px 18px;background:#c5a6ff;color:#171125;cursor:pointer}button.secondary{background:#252434;color:white}nav{display:flex;gap:8px;overflow:auto;padding:6px 0 16px}nav button{white-space:nowrap;font-size:13px}nav button[aria-selected=false]{background:#252434;color:#d5d1e2}label{display:flex;align-items:center;gap:14px;padding:16px 12px;border-bottom:1px solid #302e3d;cursor:pointer}label:has(input:checked){color:#c5a6ff}input{width:23px;height:23px;accent-color:#c5a6ff;flex-shrink:0}section{background:#1b1a26;border-radius:22px;padding:12px 16px;margin-bottom:20px}h2{font-size:23px} .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px} .actions button{flex:1}p{line-height:1.55;color:#c5c1d2} .stat{display:flex;justify-content:space-between;margin:12px 0}footer{font-size:12px;color:#aaa6bb;margin-top:24px}button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}</style><main><header>YEAR<span style="color:#c5a6ff">100</span><small>2026 EDITION</small></header><h1>Bu yıl neler<br><span>yaptım?</span></h1><p>100 deneyim. 6 kategori. Tek bir yıl, senin hikâyen.</p><div class="hero"><small>YILIN ÖZETİ</small><div class="score"><span id="score">0</span><small> / 100</small></div><progress id="bar" max="100" value="0"></progress><h2 id="rank"></h2><small>İşaretlerin otomatik kaydedilir (bu cihazda).</small></div><nav id="tabs" aria-label="Kategoriler"></nav><section><h2 id="category"></h2><div id="items"></div><div class="actions"><button class="secondary" id="prev">← Önceki</button><button id="next">Sonraki →</button></div></section><section id="result"><h2>2026 sonuç kartın</h2><div id="stats"></div><div class="actions"><button id="download">Story kartını indir</button><button class="secondary" id="share">Sonucu paylaş</button></div><p id="message" aria-live="polite"></p></section><button class="secondary" id="reset">Baştan başla</button><footer>YEAR100 • Puanlar yalnızca eğlence içindir; yaşamının değerini ölçmez. Verilerin sunucuya gönderilmez.</footer></main><script>
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YEAR100 — 2026</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10111c;color:#f7f6ff;font:16px system-ui,sans-serif}
+main{width:min(1160px,92%);margin:auto;padding-bottom:48px}
+header,.row,.stat,nav button,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:84px}
+.logo{font-size:24px;font-weight:950;letter-spacing:-1px}
+.logo span,h1 span{color:#c4acff}
+.logo:before{content:'✳︎';color:#ffc486;margin-right:9px}
+button,a{font:inherit;font-weight:650;font-size:14px;cursor:pointer;color:inherit;background:#292a40;border:0;padding:13px 18px;border-radius:14px;text-decoration:none}
+a{border:1px solid #42415b;background:transparent}
+button:disabled{opacity:.42;cursor:default}
+:is(button,a,input):focus-visible{outline:3px solid #ffd598}
+.banner{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;background:#242044;padding:36px 4%}
+.banner svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent 15%,#000 62%)}
+small{font-size:12px;font-weight:750;letter-spacing:2px;color:#ccbef6}
+h1{font-size:clamp(44px,5vw,68px);letter-spacing:-.055em;line-height:1.05;margin:15px 0}
+p,footer{color:#c6c4db;line-height:1.55;margin:0}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:36px;margin:32px 0}
+aside{align-self:start;position:sticky;top:16px}
+.summary,#result{background:#1e1e32;border:1px solid #32324b;border-radius:20px;padding:22px}
+.score{font-size:17px;color:#a6a3be;font-weight:650}
+#score{font-size:40px;color:white;letter-spacing:-2px}
+progress{display:block;width:100%;height:8px;border:none;border-radius:8px;overflow:hidden;accent-color:#bf9aff;margin:10px 0}
+progress::-webkit-progress-bar{background:#3a3751}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#ac86ff,#f9aeb2)}
+#rank{color:#d2bcff;font-size:15px;font-weight:650}
+nav{display:grid;gap:5px;margin-top:18px}
+nav button{background:transparent;text-align:left;font-size:16px;padding:14px}
+nav button[aria-pressed=true]{background:#332951;color:#decaff}
+nav button:after{content:attr(data-total);font-size:12px;color:#bbb7d5}
+section{min-width:0}
+h2{margin:0;font-size:27px;letter-spacing:-1px}
+#amount{font-variant-numeric:tabular-nums;color:#c9b4ff;font-weight:700}
+section p{font-size:14px;margin:6px 0 20px;color:#aaaac1}
+#items,#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:flex;align-items:center;gap:13px;padding:15px;min-height:66px;background:#1b1c2d;border:1px solid #2b2c40;border-radius:15px;cursor:pointer;font-size:15px;line-height:1.4}
+input{appearance:none;flex:none;width:24px;height:24px;border:2px solid #565772;border-radius:8px;margin:0;cursor:pointer}
+input:checked,#next,#download{background:#c7aeff;color:#18132a;border-color:transparent}
+input:checked:before{content:'✓';display:block;text-align:center;font:bold 17px/20px system-ui}
+label:has(:checked){background:#302744;border-color:#a98cde}
+@media(hover:hover){label:hover,button:not(:disabled):hover,a:hover{filter:brightness(1.22);box-shadow:inset 0 0 0 1px #a992dc}}
+.actions{margin-top:20px}
+.actions button{min-height:48px}
+#next{min-width:42%}
+#result{margin-top:32px}
+.stat{font-size:14px;border-bottom:1px solid #38384d;padding:10px 0}
+#result button{flex:1}
+#message{white-space:pre-line;margin:0}
+#reset{background:none;color:#cec6e1;padding-left:0}
+footer{font-size:12px}
+@media(max-width:1000px){#items{grid-template-columns:1fr}.layout{gap:22px;grid-template-columns:240px 1fr}.banner svg{right:-100px}}
+@media(max-width:760px){
+ main{width:100%;padding:0 16px 36px}
+ header{height:68px}.logo{font-size:20px}a{padding:10px 12px;font-size:13px}
+ .banner{padding:20px;height:196px;border-radius:21px}
+ .banner svg{height:85%;right:-15px;mask-image:linear-gradient(90deg,transparent 18%,black 72%),linear-gradient(transparent,black 32%);mask-composite:intersect}
+ h1{font-size:clamp(32px,9vw,42px);max-width:220px;margin-top:12px}h1 span{display:block}
+ .banner p{font-size:13px}.banner p span{display:none}
+ .layout{display:block;margin:14px 0}
+ aside{position:static}
+ .summary{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px;padding:10px 16px;border-radius:16px}
+ .summary small{display:none}
+ #score{font-size:29px}.score{font-size:14px}
+ #rank{grid-area:1/2;text-align:right;font-size:14px}
+ progress{grid-column:1/-1;margin:5px 0;height:6px}
+ nav{display:flex;overflow:auto;margin:0 -16px;padding:16px;scrollbar-width:none;gap:8px}
+ nav button{white-space:nowrap;background:#1e1f31;font-size:14px;padding:12px 14px;min-height:46px}
+ nav button:after{display:none}
+ nav button[aria-pressed=true]{background:#c7aeff;color:#18132a}
+ h2{font-size:22px}.row{margin-top:6px}
+ section p{font-size:13px;margin-bottom:14px}
+ label{min-height:58px;padding:13px}
+ #items{gap:8px}
+ #items+.actions{position:sticky;bottom:0;background:#10111cf7;padding:12px 0 max(12px,env(safe-area-inset-bottom));margin-top:6px}
+ #next{flex:1}#stats{grid-template-columns:1fr}#result{padding:16px;margin-top:12px}
+ .actions button{padding:10px;font-size:13px}
+}
+</style>
+<main>
+<header><div class="logo">YEAR<span>100</span></div><a href="#result">Sonuç kartım →</a></header>
+<div class="banner">
+<svg aria-hidden="true" viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#322865"/><stop offset=".45" stop-color="#9568da"/><stop offset=".74" stop-color="#ff9c93"/><stop offset="1" stop-color="#ffc996"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#f7a4b3"/><stop offset="1" stop-color="#624cc0"/></linearGradient>
+ <path id="spark" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#fff4ca"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H720V260H0z"/>
+<circle cx="503" cy="152" r="85" fill="#ffb292" opacity=".19"/>
+<circle cx="503" cy="152" r="62" fill="#ffe1a3"/>
+<path fill="#9563b6" d="M0 160L300 102 411 165 445 151 511 188 610 129 720 166V220H0"/>
+<path fill="#604594" d="M0 180L212 95 284 143 328 137 468 200 548 181 660 107 720 131V220H0"/>
+<path fill="url(#water)" d="M0 196H720V260H0z"/>
+<path stroke="#ffe0ac" stroke-width="4" stroke-linecap="round" d="M452 199h92m-76 7h55m-60 8h72m-55 9h33m-46 10h49m-21 12h16"/>
+<path fill="#372e70" d="M0 102L224 145 302 182 393 198 436 216H0M720 138L636 179 590 189 547 204H720"/>
+<path fill="#201e46" d="M0 128Q230 154 299 211T479 260H0M720 171Q682 174 635 209T523 260H720"/>
+<g fill="#171934" id="trees"><path d="M615 199l-10 27h20z"/><path d="M620 193l-10 30h20z"/><path d="M625 195l-10 26h20z"/><path d="M630 171l-10 48h20z"/><path d="M635 179l-10 38h20z"/><path d="M640 172l-10 43h20z"/><path d="M645 179l-10 34h20z"/><path d="M650 177l-10 33h20z"/><path d="M655 173l-10 35h20z"/><path d="M660 171l-10 35h20z"/><path d="M665 156l-10 48h20z"/><path d="M670 147l-10 55h20z"/><path d="M675 151l-10 49h20z"/><path d="M680 132l-10 66h20z"/><path d="M685 128l-10 67h20z"/><path d="M690 147l-10 46h20z"/><path d="M695 138l-10 53h20z"/><path d="M700 125l-10 64h20z"/><path d="M705 120l-10 67h20z"/><path d="M710 123l-10 62h20z"/><path d="M715 122l-10 61h20z"/><path d="M720 101l-10 79h20z"/></g>
+<use href="#spark" x="382" y="78"/><use href="#spark" x="622" y="45"/><use href="#spark" x="303" y="33"/>
+<path d="M220 83Q307 114 389 51T545 47" stroke="white" stroke-dasharray="5 7" fill="none"/>
+<path fill="white" d="M524 35L585 23 549 64 548 46z"/><path fill="#b8a2ef" d="M548 46L585 23 542 43 540 57z"/>
+</svg>
+<small>2026 • YILIN ÖZETİ</small>
+<h1>Bu yıl neler <span>yaptım?</span></h1>
+<p>100 deneyim, 6 kategori.<span><br>Senin yılın, senin hikâyen.</span></p>
+</div>
+<div class="layout">
+<aside>
+<div class="summary"><small>TOPLAM PUAN</small><div class="score"><span id="score" aria-live="polite">0</span> / 100</div>
+<progress id="bar" aria-label="Toplam puan" max="100" value="0"></progress><div id="rank"></div></div>
+<nav id="tabs" aria-label="Kategoriler"></nav>
+</aside>
+<div><section id="list">
+<div class="row"><h2 id="category"></h2><span id="amount"></span></div>
+<p>Bu yıl yaşadığın deneyimleri işaretle.</p>
+<div id="items"></div>
+<div class="actions"><button class="secondary" id="prev">← Önceki</button><button id="next">Sonraki →</button></div></section><section id="result"><h2>2026 sonuç kartın</h2><div id="stats"></div><div class="actions"><button id="download">Story kartını indir</button><button class="secondary" id="share">Sonucu paylaş</button></div><p id="message" aria-live="polite"></p></section><button class="secondary" id="reset">Baştan başla</button><footer>YEAR100 • Puanlar yalnızca eğlence içindir.  Seçimlerin yalnızca bu cihazda saklanır.</footer></div></div></main><script>
 const groups=[['🌍 Seyahat','Yeni bir yere seyahat ettim.|Yurt dışına seyahat ettim.|Plaja gittim.|Dağlara gittim.|En yakın arkadaşımla seyahat ettim.|Tek başıma seyahate çıktım.|Kamp yaptım.|Sahilde uyudum.|Piknik yaptım.|Plansız bir yolculuğa çıktım.|Gün batımını izledim.|Güneşin doğuşunu izledim.|Yeni bir şehir keşfettim.|Güneş yanığı oldum.|Uzun bir araba yolculuğuna çıktım.'],['❤️ İlişkiler','Birine sarıldım.|Biriyle öpüştüm.|Unutulmaz bir öpücük yaşadım.|Kalbim kırıldı.|Âşık oldum.|Birinden hoşlandım.|Birine seni seviyorum dedim.|Biriyle buluşmaya çıktım.|Özel birini kaybettim.|Birine duygularımı itiraf ettim.|Birini affettim.|Birine sürpriz yaptım.|Geçmişten birini özledim.|Hayatıma özel biri girdi.|Biriyle sabaha kadar konuştum.'],['🎉 Sosyal hayat','Çok güldüm.|Yeni arkadaşlar edindim.|Sarhoş oldum.|Konsere gittim.|Dans ettim.|Sinemaya gittim.|Gece kulübüne gittim.|Doyasıya eğlendim.|Birinin evinde kaldım.|24 saat boyunca uyumadım.|48 saat boyunca uyumadım.|Sabaha kadar eğlendim.|Karaoke yaptım.|Unutulmaz bir doğum günü kutladım.|Arkadaşlarımla oyun gecesi yaptım.|Yeni bir yemek denedim.|Canlı bir spor müsabakası izledim.|Plansız bir gece yaşadım.|Çok fazla fotoğraf çektim.|Unutulmaz bir anı biriktirdim.'],['🏆 Başarı','Büyük bir karar aldım.|Yeni şeyler denedim.|Kitap okudum.|Müzeye gittim.|Bir müzik aleti çalmayı öğrendim.|Hayalim gerçek oldu.|Yeni bir beceri kazandım.|Bir korkumu yendim.|Kendi paramı kazandım.|Para biriktirdim.|Yeni bir projeye başladım.|Bir hedefime ulaştım.|Kendimle gurur duydum.|Konfor alanımdan çıktım.|Başarısız olup tekrar denedim.|Yeni bir hobi edindim.|Birisine ilham verdim.|Önemli bir sorumluluk üstlendim.|Kendi başıma bir sorunu çözdüm.|Kendime yatırım yaptım.'],['⚡ Değişim','Spor salonuna gittim.|Saçımı boyattım.|Dövme yaptırdım.|Piercing yaptırdım.|Saç stilimi değiştirdim.|Giyim tarzımı değiştirdim.|Yeni bir spor denedim.|Kötü bir alışkanlığımı bıraktım.|Kendime güzel bir hediye aldım.|Uzun bir yürüyüş yaptım.|Bir gün telefonumdan uzak kaldım.|Kendi rekorumu kırdım.|Yeni bir tarif öğrendim.|Kendime daha fazla zaman ayırdım.|Ertelediğim bir şeyi tamamladım.'],['✨ Duygular','Ağladım.|Bir şeyden pişman oldum.|Mutluluktan ağladım.|Bir hayal kırıklığı yaşadım.|Birine ikinci şans verdim.|Birini hayatımdan çıkardım.|Kendimi yalnız hissettim.|Beklenmedik güzel bir haber aldım.|Bir yabancıya yardım ettim.|Birine teşekkür ettim.|Geçmişimle barıştım.|Kendimi yeniden keşfettim.|Çok zor bir dönemi atlattım.|Hayata bakış açım değişti.|İyi ki yaşamışım dediğim bir an oldu.']].map(([name,s])=>({name,items:s.split('|')}));
-const $=id=>document.getElementById(id);let selected=new Set(),active=0;try{selected=new Set(JSON.parse(localStorage.getItem('year100-2026')||'[]'))}catch{};const rank=n=>n<20?'Sakin Bir Yıl':n<40?'Anı Koleksiyoncusu':n<60?'Hayatın İçinde':n<80?'Başrol Sensin':n<95?'Unutulmaz Bir Yıl':'Efsanevi Yıl';const count=i=>groups[i].items.filter((_,j)=>selected.has(i+'-'+j)).length;function update(){let n=selected.size;$('score').textContent=n;$('bar').value=n;$('rank').textContent=rank(n);$('stats').replaceChildren(...groups.map((g,i)=>{let d=document.createElement('div');d.className='stat';d.textContent=g.name+' — '+count(i)+' / '+g.items.length;return d}));try{localStorage.setItem('year100-2026',JSON.stringify([...selected]))}catch{}}function render(){ $('tabs').replaceChildren(...groups.map((g,i)=>{let b=document.createElement('button');b.textContent=g.name;b.setAttribute('aria-selected',i===active);b.onclick=()=>{active=i;render()};return b}));$('category').textContent=groups[active].name;$('items').replaceChildren(...groups[active].items.map((s,j)=>{let k=active+'-'+j,l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=selected.has(k);c.onchange=()=>{c.checked?selected.add(k):selected.delete(k);update()};l.append(c,document.createTextNode(s));return l}));$('prev').disabled=active===0;$('next').textContent=active===5?'Sonucumu gör':'Sonraki →';update()}$('prev').onclick=()=>{if(active>0){active--;render();$('tabs').scrollIntoView({behavior:'smooth'})}};$('next').onclick=()=>{if(active<5){active++;render();$('tabs').scrollIntoView({behavior:'smooth'})}else $('result').scrollIntoView({behavior:'smooth'})};$('reset').onclick=()=>{if(confirm('Tüm işaretler silinsin mi?')){selected.clear();active=0;render();window.scrollTo(0,0)}};$('share').onclick=async()=>{let t=`YEAR100 • 2026\n${selected.size}/100 — ${rank(selected.size)}\n`+groups.map((g,i)=>g.name+': '+count(i)+'/'+g.items.length).join('\n');try{if(navigator.share)await navigator.share({title:'YEAR100',text:t});else{await navigator.clipboard.writeText(t);$('message').textContent='Sonuç kopyalandı.'}}catch{$('message').textContent=t}};$('download').onclick=()=>{let c=document.createElement('canvas');c.width=1080;c.height=1920;let x=c.getContext('2d'),g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#38215f');g.addColorStop(1,'#101018');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.fillStyle='#c5a6ff';x.font='bold 56px sans-serif';x.fillText('YEAR100 / 2026',90,170);x.fillStyle='#fff';x.font='bold 250px sans-serif';x.fillText(String(selected.size),80,510);x.font='bold 65px sans-serif';x.fillText('/ 100 deneyim',90,620);x.font='bold 58px sans-serif';x.fillText(rank(selected.size),90,760,900);groups.forEach((g,i)=>{let y=930+i*115;x.font='38px sans-serif';x.fillStyle='#fff';x.fillText(g.name.replace(/^\S+ /,''),90,y);x.textAlign='right';x.fillText(count(i)+' / '+g.items.length,990,y);x.textAlign='left';x.fillStyle='#50436a';x.fillRect(90,y+25,900,10);x.fillStyle='#c5a6ff';x.fillRect(90,y+25,900*count(i)/g.items.length,10)});x.fillStyle='#c5a6ff';x.font='36px sans-serif';x.fillText('Her yılın hikâyesi başka.',90,1770);let a=document.createElement('a');a.download='YEAR100-2026.png';a.href=c.toDataURL('image/png');a.click()};render();
+const $=id=>document.getElementById(id);let selected=new Set(),active=0;try{selected=new Set(JSON.parse(localStorage.getItem('year100-2026')||'[]'))}catch{};const rank=n=>n<20?'Sakin Bir Yıl':n<40?'Anı Koleksiyoncusu':n<60?'Hayatın İçinde':n<80?'Başrol Sensin':n<95?'Unutulmaz Bir Yıl':'Efsanevi Yıl';const count=i=>groups[i].items.filter((_,j)=>selected.has(i+'-'+j)).length;function update(){let n=selected.size;
+ Array.from($('tabs').children).forEach((b,i)=>b.dataset.total=count(i)+' / '+groups[i].items.length);
+ $('amount').textContent=$('tabs').children[active].dataset.total;
+ $('score').textContent=n;$('bar').value=n;$('rank').textContent=rank(n);$('stats').replaceChildren(...groups.map((g,i)=>{let d=document.createElement('div');d.className='stat';d.append(g.name, Object.assign(document.createElement('b'),{textContent:count(i)+' / '+g.items.length}));return d}));try{localStorage.setItem('year100-2026',JSON.stringify([...selected]))}catch{}}function goToList(){
+ const mobile=matchMedia('(max-width:760px)').matches;
+ if(mobile){
+  const tabs=$('tabs'), btn=tabs.children[active];
+  tabs.scrollLeft+=btn.getBoundingClientRect().left+(btn.offsetWidth-innerWidth)/2;
+ }
+ const list=$(mobile?'tabs':'list');
+ if(list.getBoundingClientRect().top<0) window.scrollBy(0,list.getBoundingClientRect().top-12);
+}
+function render(){ $('tabs').replaceChildren(...groups.map((g,i)=>{let b=document.createElement('button');b.textContent=g.name;b.setAttribute('aria-pressed',i===active);b.onclick=()=>{active=i;render();goToList()};return b}));$('category').textContent=groups[active].name;$('items').replaceChildren(...groups[active].items.map((s,j)=>{let k=active+'-'+j,l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=selected.has(k);c.onchange=()=>{c.checked?selected.add(k):selected.delete(k);update()};l.append(c,document.createTextNode(s));return l}));$('prev').disabled=active===0;$('next').textContent=active===5?'Sonucumu gör':'Sonraki →';update()}$('prev').onclick=()=>{if(active>0){active--;render();goToList()}};$('next').onclick=()=>{if(active<5){active++;render();goToList()}else $('result').scrollIntoView({behavior:'smooth'})};$('reset').onclick=()=>{if(confirm('Tüm işaretler silinsin mi?')){selected.clear();active=0;render();window.scrollTo(0,0)}};$('share').onclick=async()=>{let t=`YEAR100 • 2026\n${selected.size}/100 — ${rank(selected.size)}\n`+groups.map((g,i)=>g.name+': '+count(i)+'/'+g.items.length).join('\n');try{if(navigator.share)await navigator.share({title:'YEAR100',text:t});else{await navigator.clipboard.writeText(t);$('message').textContent='Sonuç kopyalandı.'}}catch{$('message').textContent=t}};$('download').onclick=()=>{let c=document.createElement('canvas');c.width=1080;c.height=1920;let x=c.getContext('2d'),g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#38215f');g.addColorStop(1,'#101018');x.fillStyle=g;x.fillRect(0,0,1080,1920);x.fillStyle='#c5a6ff';x.font='bold 56px sans-serif';x.fillText('YEAR100 / 2026',90,170);x.fillStyle='#fff';x.font='bold 250px sans-serif';x.fillText(String(selected.size),80,510);x.font='bold 65px sans-serif';x.fillText('/ 100 deneyim',90,620);x.font='bold 58px sans-serif';x.fillText(rank(selected.size),90,760,900);groups.forEach((g,i)=>{let y=930+i*115;x.font='38px sans-serif';x.fillStyle='#fff';x.fillText(g.name.replace(/^\S+ /,''),90,y);x.textAlign='right';x.fillText(count(i)+' / '+g.items.length,990,y);x.textAlign='left';x.fillStyle='#50436a';x.fillRect(90,y+25,900,10);x.fillStyle='#c5a6ff';x.fillRect(90,y+25,900*count(i)/g.items.length,10)});x.fillStyle='#c5a6ff';x.font='36px sans-serif';x.fillText('Her yılın hikâyesi başka.',90,1770);let a=document.createElement('a');a.download='YEAR100-2026.png';a.href=c.toDataURL('image/png');a.click()};render();
 </script></html>
