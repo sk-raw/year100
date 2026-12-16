@@ -20,6 +20,7 @@ prune();
 setInterval(prune,60000).unref();
 const load=file=>readFileSync(new URL(file,import.meta.url),'utf8');
 const page=load('../index.html')
+ .replace(/<!-- entry-start -->[\s\S]*?<!-- entry-end -->/,'')
  .replace('Adın kartta görünmez ve tarayıcıya kaydedilmez.','Adın kartta görünmez.')
  .replace('Seçimlerin yalnızca bu cihazda saklanır.','Seçimlerin bu cihazda saklanır.')
  .replace('<p id="message"','<div id="permission"></div><p id="message"')
@@ -34,7 +35,7 @@ http.createServer(async(req,res)=>{
  };
  try{
   if(req.method==='GET' && req.url==='/healthz')return send(200,'ok');
-  if(req.method==='GET' && req.url==='/version')return send(200,'YEAR100 v3 · '+(process.env.RENDER_GIT_COMMIT || 'local').slice(0,7));
+  if(req.method==='GET' && req.url==='/version')return send(200,'YEAR100 v4 · '+(process.env.RENDER_GIT_COMMIT || 'local').slice(0,7));
   if(req.method==='GET' && req.url==='/admin.html'){
    if(!timingSafeEqual(hash(req.headers.authorization||''),expected)){
     res.setHeader('WWW-Authenticate','Basic realm="YEAR100", charset="UTF-8"');
@@ -48,10 +49,13 @@ http.createServer(async(req,res)=>{
   if(req.method!=='POST'||req.url!=='/responses')return send(404);
   if(req.headers.origin!==origin||req.headers['content-type']!=='application/json')return send(403);
   const size=Number(req.headers['content-length']);
-  if(!size||size>16384)return send(413);
+  if(size>16384)return send(413);
   let raw='';
   req.setEncoding('utf8');
-  for await(const part of req)raw+=part;
+  for await(const part of req){
+   raw+=part;
+   if(Buffer.byteLength(raw)>16384)return send(413);
+  }
   const {consent,name,answers}=JSON.parse(raw);
   const valid=s=>typeof s==='string'&&s.length>0&&s.length<=200;
   if(consent!==true||!valid(name)||name.length>48||!name.trim()||!Array.isArray(answers)||answers.length!==100||

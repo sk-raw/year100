@@ -93,6 +93,16 @@ footer{font-size:12px}
  #result .actions{justify-content:start}
 }
 </style>
+<!-- entry-start -->
+<dialog id="staticEntry" aria-labelledby="staticTitle" style="width:min(420px,92vw);background:#1e1e32;color:white;border:1px solid #696384;border-radius:22px;padding:24px">
+ <small>YEAR100 / 2026</small>
+ <h2 id="staticTitle" style="margin:12px 0">Başlamadan önce</h2>
+ <p>Bu sürüm yanıt göndermez. Mezuniyet projesine katılmak için proje sitesinde izin verebilirsin. Bu cihazdaki seçimlerin yeni siteye aktarılmaz.</p>
+ <a style="display:block;margin:16px 0;text-align:center" href="https://year100.onrender.com/">Proje sitesine geç</a>
+ <form method="dialog"><button style="width:100%">Göndermeden devam et</button></form>
+</dialog>
+<script>document.getElementById('staticEntry').showModal()</script>
+<!-- entry-end -->
 <main>
 <header><div class="logo">YEAR<span>100</span></div><a href="#result">Sonuç kartım →</a></header>
 <div class="banner">
@@ -150,42 +160,42 @@ const $=id=>document.getElementById(id);let selected=new Set(),active=0;try{sele
 }
 function render(){ $('tabs').replaceChildren(...groups.map((g,i)=>{let b=document.createElement('button');b.textContent=g.name;b.setAttribute('aria-pressed',i===active);b.onclick=()=>{active=i;render();goToList()};return b}));$('category').textContent=groups[active].name;$('items').replaceChildren(...groups[active].items.map((s,j)=>{let k=active+'-'+j,l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=selected.has(k);c.onchange=()=>{c.checked?selected.add(k):selected.delete(k);update()};l.append(c,document.createTextNode(s));return l}));$('prev').disabled=active===0;$('next').textContent=active===5?'Sonucumu gör':'Sonraki →';update()}$('prev').onclick=()=>{if(active>0){active--;render();goToList()}};$('next').onclick=()=>{if(active<5){active++;render();goToList()}else $('result').scrollIntoView({behavior:'smooth'})};$('reset').onclick=()=>{if(confirm('Tüm işaretler silinsin mi?')){$('fullName').value='';selected.clear();active=0;render();window.scrollTo(0,0)}};$('share').onclick=async()=>{if(!validName())return;let t=`YEAR100 • 2026\n${selected.size}/100 — ${rank(selected.size)}\n`+groups.map((g,i)=>g.name+': '+count(i)+'/'+g.items.length).join('\n')+'\nCreator @sametkinaz1 · '+site;try{if(navigator.share)await navigator.share({title:'YEAR100',text:t});else{await navigator.clipboard.writeText(t);$('message').textContent='Sonuç kopyalandı.'}}catch{$('message').textContent=t}};const card = $('story');
 const ctx = card.getContext('2d');
-const site = 'https://sk-raw.github.io/year100/';
+const site = 'https://year100.onrender.com/';
 // QR for the public site, including the quiet zone.
 const qr = [
  "0000000000000000000000000000000000000",
  "0000000000000000000000000000000000000",
  "0000000000000000000000000000000000000",
  "0000000000000000000000000000000000000",
- "0000111111100100101001110011111110000",
- "0000100000101110010001010010000010000",
- "0000101110100000100100010010111010000",
- "0000101110100100110010100010111010000",
- "0000101110101100010011111010111010000",
- "0000100000100111001110110010000010000",
+ "0000111111101111100110111011111110000",
+ "0000100000101100001101101010000010000",
+ "0000101110100100011100111010111010000",
+ "0000101110101111100011000010111010000",
+ "0000101110100000110001110010111010000",
+ "0000100000100010101001010010000010000",
  "0000111111101010101010101011111110000",
- "0000000000000100000101100000000000000",
- "0000101010100011000011101000100100000",
- "0000011100001011010110001110010010000",
- "0000000010111101001111000010001110000",
- "0000011010011000111011111001000100000",
- "0000000101101010001111000111010110000",
- "0000101010001110101100101010010010000",
- "0000010110100001110000101111110110000",
- "0000110101001001000011110010110100000",
- "0000100001100100100111011010010110000",
- "0000011111000101010001001111011010000",
- "0000101010100101001010001101000110000",
- "0000011111011111111101111111110100000",
- "0000100101111000001001001111100000000",
- "0000000000001010001001001000101110000",
- "0000111111100101110010111010110110000",
- "0000100000100001100101101000110000000",
- "0000101110101001000001001111100010000",
- "0000101110100100100001100001101110000",
- "0000101110101101001001100001110010000",
- "0000100000100001001101011000100100000",
- "0000111111101101011001111100110110000",
+ "0000000000001110011001010000000000000",
+ "0000101101110110111011000010010110000",
+ "0000010011011010100111111010100010000",
+ "0000111110101111101100100001101100000",
+ "0000000001001001011100011110000010000",
+ "0000001011111110100011000101011000000",
+ "0000010100010010110001010110001110000",
+ "0000010011111001001001010011001110000",
+ "0000100111001110010100010100100100000",
+ "0000010011101110000000100001110100000",
+ "0000001001000010110001001101011100000",
+ "0000100001100001000001000101101000000",
+ "0000001001001001100111110000001000000",
+ "0000010110100110110101101111111000000",
+ "0000000000001111111101101000111110000",
+ "0000111111101111010011111010110100000",
+ "0000100000101000100010101000110110000",
+ "0000101110100010001101101111101010000",
+ "0000101110101100111010010001110100000",
+ "0000101110101100100111101001001010000",
+ "0000100000100001110010001011110100000",
+ "0000111111101010101101011011110100000",
  "0000000000000000000000000000000000000",
  "0000000000000000000000000000000000000",
  "0000000000000000000000000000000000000",

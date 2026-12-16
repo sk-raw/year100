@@ -34,7 +34,8 @@ function startSession(){
  approved = false;
  if(!dialog.open) dialog.showModal();
 }
-window.addEventListener('pageshow',startSession);
+startSession();
+window.addEventListener('pageshow',event=>{if(event.persisted)startSession()});
 $('reset').addEventListener('click',()=>{if(!field.value)startSession()});
 for(const id of ['download','share']){
  $(id).addEventListener('click',()=>{
@@ -49,6 +50,7 @@ async function submitApproved(){
  try{
   const response=await fetch('/responses',{method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({name:field.value.trim(),answers,consent:true})});
+  if(response.status===429){notice.textContent='Test kayıt sınırına ulaşıldı. Yanıtların gönderilemedi.';return}
   if(response.status!==201)throw Error();
   notice.textContent='Yanıtların gönderildi.';
   setTimeout(()=>{if(notice.textContent==='Yanıtların gönderildi.')notice.textContent=''},3000);
