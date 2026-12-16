@@ -10,7 +10,7 @@ permission.innerHTML = `
 </style>
 <dialog id="entry" aria-labelledby="entryTitle" aria-describedby="entryInfo">
  <small>YEAR100 / 2026</small>
- <h2 id="entryTitle">Başlamadan önce</h2>
+ <h2 id="entryTitle">Senin Yılın</h2>
  <p id="entryInfo">...</p>
  <button id="join">devam et</button>
  <button id="privateMode" autofocus>...</button>
