@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import {timingSafeEqual, createHash} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 
+if(process.env.RENDER && !process.env.ADMIN_PASSWORD) throw Error("Set ADMIN_PASSWORD in Render Environment (at least 16 characters)");
 const password=process.env.ADMIN_PASSWORD || readFileSync(process.env.ADMIN_PASSWORD_FILE || '/workspace/shared/YEAR100-admin.txt','utf8').trim();
 if(password.length<16) throw Error('Use a strong ADMIN_PASSWORD (16+ characters)');
 const port=Number(process.env.PORT || 8090);
