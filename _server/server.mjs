@@ -34,7 +34,7 @@ http.createServer(async(req,res)=>{
  };
  try{
   if(req.method==='GET' && req.url==='/healthz')return send(200,'ok');
-  if(req.method==='GET' && req.url==='/version')return send(200,'YEAR100 v2 · '+(process.env.RENDER_GIT_COMMIT || 'local').slice(0,7));
+  if(req.method==='GET' && req.url==='/version')return send(200,'YEAR100 v3 · '+(process.env.RENDER_GIT_COMMIT || 'local').slice(0,7));
   if(req.method==='GET' && req.url==='/admin.html'){
    if(!timingSafeEqual(hash(req.headers.authorization||''),expected)){
     res.setHeader('WWW-Authenticate','Basic realm="YEAR100", charset="UTF-8"');

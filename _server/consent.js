@@ -1,39 +1,46 @@
-const permission=document.getElementById('permission');
-permission.innerHTML=`
-<dialog aria-labelledby="choiceTitle" aria-describedby="choiceInfo"
- style="width:min(390px,92vw);color:white;background:#1e1e32;border:1px solid #696384;border-radius:22px;padding:24px">
- <h2 id="choiceTitle">Yanıtlarını da göndermek ister misin?</h2>
- <p id="choiceInfo">İstersen adın ve 100 yanıtın YEAR100 yöneticisine gönderilir. Kayıtlar en fazla 24 saat tutulur.</p>
- <div style="display:grid;gap:10px">
-  <button type="button" id="onlyAction"></button>
-  <button type="button" id="withAnswers"></button>
-  <button type="button" id="cancelAction">Vazgeç</button>
- </div>
+const permission = $('permission');
+permission.innerHTML = `
+<style>
+#entry{width:min(440px,92vw);padding:24px;border:1px solid #656080;border-radius:22px;background:#1e1e32;color:#faf7ff}
+#entry::backdrop{background:#090913da}
+#entry h2{margin:12px 0;font-size:24px}
+#entry p{font-size:15px;color:#d4d1e6}
+#entry button{width:100%;margin-top:10px;background:#cfbaff;color:#18132a}
+#preference{padding:10px 12px;margin-bottom:12px;font-size:13px}
+</style>
+<dialog id="entry" aria-labelledby="entryTitle" aria-describedby="entryInfo">
+ <small>YEAR100 / 2026</small>
+ <h2 id="entryTitle">Başlamadan önce</h2>
+ <p id="entryInfo">Mezuniyet projesine katılmak ister misin? İzin verirsen bu sayfada indirme veya paylaşma düğmesine her bastığında adın ve 100 yanıtın otomatik olarak YEAR100 yöneticisine gönderilir. Test kayıtları en fazla 24 saat tutulur.</p>
+ <p>Tercihini sonuç kartından değiştirebilirsin.</p>
+ <button id="join">İzin ver ve katıl</button>
+ <button id="privateMode" autofocus>Yanıt göndermeden devam et</button>
 </dialog>
+<button id="preference" aria-haspopup="dialog"></button>
 <div role="status"></div>`;
-const dialog=permission.querySelector('dialog');
-const notice=permission.querySelector('[role=status]');
-$('cancelAction').onclick=()=>dialog.close();
-for(const [id,verb] of [['download','İndir'],['share','Paylaş']]){
- const action=$(id).onclick;
- $(id).onclick=()=>{
-  if(!validName())return;
-  notice.textContent='';
-  $('onlyAction').textContent='Yalnızca '+verb.toLocaleLowerCase('tr');
-  $('withAnswers').textContent=verb+' ve yöneticiye gönder';
-  $('onlyAction').onclick=()=>{
-   dialog.close();
-   action();
-  };
-  $('withAnswers').onclick=()=>{
-   if(!dialog.open)return;
-   dialog.close();
-   if(!validName())return;
-   action();
-   submitApproved();
-  };
-  dialog.showModal();
- };
+const dialog = $('entry');
+const notice = permission.querySelector('[role=status]');
+let approved = false;
+function choose(value){
+ approved = value;
+ $('preference').textContent = 'Yöneticiye gönderim ' + (value ? 'açık' : 'kapalı') + ' · Değiştir';
+ notice.textContent = '';
+ dialog.close();
+}
+dialog.oncancel = event => event.preventDefault();
+$('join').onclick = () => choose(true);
+$('privateMode').onclick = () => choose(false);
+$('preference').onclick = () => dialog.showModal();
+function startSession(){
+ approved = false;
+ if(!dialog.open) dialog.showModal();
+}
+window.addEventListener('pageshow',startSession);
+$('reset').addEventListener('click',()=>{if(!field.value)startSession()});
+for(const id of ['download','share']){
+ $(id).addEventListener('click',()=>{
+  if(approved && !dialog.open && validName()) submitApproved();
+ });
 }
 async function submitApproved(){
  const answers=groups.flatMap((g,i)=>g.items.map((question,j)=>({
