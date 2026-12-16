@@ -6,8 +6,9 @@ import {DatabaseSync} from 'node:sqlite';
 const password=process.env.ADMIN_PASSWORD || readFileSync(process.env.ADMIN_PASSWORD_FILE || '/workspace/shared/YEAR100-admin.txt','utf8').trim();
 if(password.length<16) throw Error('Use a strong ADMIN_PASSWORD (16+ characters)');
 const port=Number(process.env.PORT || 8090);
-const origin=process.env.PUBLIC_ORIGIN || 'http://127.0.0.1:'+port;
-if(process.env.PUBLIC_ORIGIN && new URL(origin).protocol!=='https:') throw Error('HTTPS required');
+const publicUrl=process.env.PUBLIC_ORIGIN || process.env.RENDER_EXTERNAL_URL;
+const origin=publicUrl ? new URL(publicUrl).origin : 'http://127.0.0.1:'+port;
+if(publicUrl && new URL(origin).protocol!=='https:') throw Error('HTTPS required');
 process.umask(0o077);
 const db=new DatabaseSync(process.env.DB_PATH || ':memory:');
 db.exec('CREATE TABLE IF NOT EXISTS responses (id INTEGER PRIMARY KEY, created INTEGER, data TEXT)');
@@ -31,6 +32,7 @@ http.createServer(async(req,res)=>{
   res.end(data);
  };
  try{
+  if(req.method==='GET' && req.url==='/healthz')return send(200,'ok');
   if(req.method==='GET' && req.url==='/admin.html'){
    if(!timingSafeEqual(hash(req.headers.authorization||''),expected)){
     res.setHeader('WWW-Authenticate','Basic realm="YEAR100", charset="UTF-8"');
@@ -57,4 +59,4 @@ http.createServer(async(req,res)=>{
   db.prepare('INSERT INTO responses(created,data) VALUES(unixepoch(),?)').run(JSON.stringify(record));
   send(201);
  }catch{send(400)}
-}).listen(port,process.env.PUBLIC_ORIGIN?'0.0.0.0':'127.0.0.1');
+}).listen(port,publicUrl?'0.0.0.0':'127.0.0.1');

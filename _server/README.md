@@ -16,3 +16,14 @@ Varsayılan veritabanı bellektedir ve yeniden başlatmada silinir.
 Test için en fazla 100 kayıt kabul edilir. 24 saatlik kayıtlar
 panelden düşer ve dakikalık temizlikte silinir. Paylaşım isteğe bağlıdır.
 Gönderilen yanıtlar katılımcının beyanıdır ve kimlik doğrulaması yapılmaz.
+
+## Render
+
+[Render kurulumunu aç](https://render.com/deploy?repo=https://github.com/sk-raw/year100).
+ADMIN_PASSWORD için parola yöneticisiyle en az 16 karakterli rastgele
+bir ASCII parola oluşturun. Parolayı yalnızca Render ayarlarına girin.
+Render, RENDER_EXTERNAL_URL değerini sağlar. Hizmet Live olunca
+katılımcılara hizmetin HTTPS adresini verin. Yönetici girişi aynı
+adreste /admin.html yolundadır. GitHub Pages ayrı bir statik kopyadır.
+Ücretsiz hizmet uykuya geçtiğinde veya yeniden başladığında kayıtlar
+kaybolabilir. Gerçek kişisel veri yerine örneklerle test edin.

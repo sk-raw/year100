@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: year100
+    runtime: docker
+    plan: free
+    dockerfilePath: ./_server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
