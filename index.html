@@ -59,7 +59,7 @@ footer{font-size:12px}
  main{width:100%;padding:0 16px 36px}
  header{height:68px}.logo{font-size:20px}a{padding:10px 12px;font-size:13px}
  .banner{padding:20px;height:196px;border-radius:21px}
- .banner svg{height:85%;right:-15px;mask-image:linear-gradient(90deg,transparent 18%,black 72%),linear-gradient(transparent,black 32%);mask-composite:intersect}
+ .banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#242044 0%,#24204499 48%,transparent 75%)}.banner svg{height:85%;right:min(0px,calc(32vw - 145px));mask-image:linear-gradient(90deg,transparent 18%,black 72%),linear-gradient(transparent,black 32%);mask-composite:intersect}
  h1{font-size:clamp(32px,9vw,42px);max-width:220px;margin-top:12px}h1 span{display:block}
  .banner p{font-size:13px}.banner p span{display:none}
  .layout{display:block;margin:14px 0}
