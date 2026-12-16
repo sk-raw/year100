@@ -22,7 +22,7 @@ const load=file=>readFileSync(new URL(file,import.meta.url),'utf8');
 const page=load('../index.html')
  .replace('Adın kartta görünmez ve tarayıcıya kaydedilmez.','Adın kartta görünmez.')
  .replace('Seçimlerin yalnızca bu cihazda saklanır.','Seçimlerin bu cihazda saklanır.')
- .replace('<div id="stats">','<div id="permission"></div><div id="stats">')
+ .replace('<p id="message"','<div id="permission"></div><p id="message"')
  .replace('</html>','<script>'+load('consent.js')+'</script></html>');
 const admin=load('viewer.html');
 const hash=s=>createHash('sha256').update(s).digest();

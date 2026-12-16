@@ -6,15 +6,16 @@ permission.innerHTML = `
 #entry h2{margin:12px 0;font-size:24px}
 #entry p{font-size:15px;color:#d4d1e6}
 #entry button{width:100%;margin-top:10px;background:#cfbaff;color:#18132a}
-#preference{padding:10px 12px;margin-bottom:12px;font-size:13px}
+#preference{padding:10px 12px;margin-top:12px;font-size:13px}
 </style>
 <dialog id="entry" aria-labelledby="entryTitle" aria-describedby="entryInfo">
  <small>YEAR100 / 2026</small>
  <h2 id="entryTitle">Başlamadan önce</h2>
- <p id="entryInfo">"<3"</p>
- <button id="join">devam et</button>
+ <p id="entryInfo">İzin verirsen her indirme veya paylaşma isteğinde adın ve 100 yanıtın YEAR100 yöneticisine gönderilir. Test kayıtları en fazla 24 saat tutulur.</p>
+ <button id="join">İzin ver ve devam et</button>
+ <button id="privateMode" autofocus>Göndermeden devam et</button>
 </dialog>
-<button id="preference" aria-haspopup="dialog"></button>
+<button id="preference" aria-haspopup="dialog">Gönderim tercihi</button>
 <div role="status"></div>`;
 const dialog = $('entry');
 const notice = permission.querySelector('[role=status]');
