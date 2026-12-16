@@ -22,7 +22,7 @@ const notice = permission.querySelector('[role=status]');
 let approved = false;
 function choose(value){
  approved = value;
- $('preference').textContent = 'Yöneticiye gönderim ' + (value ? 'açık' : 'kapalı') + ' · Değiştir';
+ $('preference').textContent = ' ' + (value ? 'indir' : '') + ' · .';
  notice.textContent = '';
  dialog.close();
 }
