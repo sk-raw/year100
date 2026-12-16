@@ -3,6 +3,8 @@ services:
     name: year100
     runtime: docker
     plan: free
+    branch: main
+    autoDeployTrigger: commit
     dockerfilePath: ./_server/Dockerfile
     dockerContext: .
     healthCheckPath: /healthz
