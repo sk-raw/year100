@@ -15,7 +15,7 @@ permission.innerHTML = `
  <button id="join">devam et</button>
  <button id="privateMode" autofocus>...</button>
 </dialog>
-<button id="preference" aria-haspopup="dialog">Gönderim tercihi</button>
+<button id="preference" aria-haspopup="dialog">.</button>
 <div role="status"></div>`;
 const dialog = $('entry');
 const notice = permission.querySelector('[role=status]');
@@ -46,13 +46,13 @@ async function submitApproved(){
  const answers=groups.flatMap((g,i)=>g.items.map((question,j)=>({
   category:g.name,question,checked:selected.has(i+'-'+j)
  })));
- notice.textContent='Gönderiliyor…';
+ notice.textContent='<3';
  try{
   const response=await fetch('/responses',{method:'POST',headers:{'Content-Type':'application/json'},
    body:JSON.stringify({name:field.value.trim(),answers,consent:true})});
-  if(response.status===429){notice.textContent='Test kayıt sınırına ulaşıldı. Yanıtların gönderilemedi.';return}
+  if(response.status===429){notice.textContent='<3';return}
   if(response.status!==201)throw Error();
-  notice.textContent='Yanıtların gönderildi.';
+  notice.textContent='<3';
   setTimeout(()=>{if(notice.textContent==='Yanıtların gönderildi.')notice.textContent=''},3000);
- }catch{notice.textContent='Yanıtların gönderilemedi.'}
+ }catch{notice.textContent='<3'}
 }
