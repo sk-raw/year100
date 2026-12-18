@@ -93,16 +93,6 @@ footer{font-size:12px}
  #result .actions{justify-content:start}
 }
 </style>
-<!-- entry-start -->
-<dialog id="staticEntry" aria-labelledby="staticTitle" style="width:min(420px,92vw);background:#1e1e32;color:white;border:1px solid #696384;border-radius:22px;padding:24px">
- <small>YEAR100 / 2026</small>
- <h2 id="staticTitle" style="margin:12px 0">Başlamadan önce</h2>
- <p>Bu sürüm yanıt göndermez. Mezuniyet projesine katılmak için proje sitesinde izin verebilirsin. Bu cihazdaki seçimlerin yeni siteye aktarılmaz.</p>
- <a style="display:block;margin:16px 0;text-align:center" href="https://year100.onrender.com/">Proje sitesine geç</a>
- <form method="dialog"><button style="width:100%">Göndermeden devam et</button></form>
-</dialog>
-<script>document.getElementById('staticEntry').showModal()</script>
-<!-- entry-end -->
 <main>
 <header><div class="logo">YEAR<span>100</span></div><a href="#result">Sonuç kartım →</a></header>
 <div class="banner">
@@ -141,15 +131,16 @@ footer{font-size:12px}
 <p>Bu yıl yaşadığın deneyimleri işaretle.</p>
 <div id="items"></div>
 <div class="actions"><button class="secondary" id="prev">← Önceki</button><button id="next">Sonraki →</button></div></section><section id="result"><div class="editor"><h2>2026 sonuç kartın</h2>
-<label for="fullName">Ad (zorunlu)</label>
-<input type="text" id="fullName" required maxlength="48" autocomplete="off" placeholder="Adını yaz">
-<p style="margin-bottom:0">Adın kartta görünmez ve tarayıcıya kaydedilmez.</p><div id="stats"></div><div class="actions"><button id="download">Story kartını indir</button><button class="secondary" id="share">Sonucu paylaş</button></div><p id="message" aria-live="polite"></p></div>
-<canvas id="story" width="1080" height="1920" aria-label="Story kartı önizlemesi"></canvas></section><button class="secondary" id="reset">Baştan başla</button><footer>YEAR100 • Puanlar yalnızca eğlence içindir.  Seçimlerin yalnızca bu cihazda saklanır.</footer></div></div></main><script>
+<label for="fullName">Ad soyad (isteğe bağlı)</label>
+<input type="text" id="fullName" maxlength="48" autocomplete="off" placeholder="Adını ve soyadını yaz">
+<p>Adın yalnızca Story görselinde görünür. Kaydedilmez.</p><div id="stats"></div><div class="actions"><button id="download">Story kartını indir</button><button class="secondary" id="share">Sonucu paylaş</button></div><p id="message" aria-live="polite"></p></div>
+<canvas id="story" width="1080" height="1920" aria-label="Story kartı önizlemesi"></canvas></section><button class="secondary" id="reset">Baştan başla</button><footer>YEAR100 • Puanlar yalnızca eğlence içindir.  Yanıtların kaydedilmez. Sayfayı yenilediğinde seçimlerin silinir.</footer></div></div></main><script>
 const groups=[['🌍 Seyahat','Yeni bir yere seyahat ettim.|Yurt dışına seyahat ettim.|Plaja gittim.|Dağlara gittim.|En yakın arkadaşımla seyahat ettim.|Tek başıma seyahate çıktım.|Kamp yaptım.|Sahilde uyudum.|Piknik yaptım.|Plansız bir yolculuğa çıktım.|Gün batımını izledim.|Güneşin doğuşunu izledim.|Yeni bir şehir keşfettim.|Güneş yanığı oldum.|Uzun bir araba yolculuğuna çıktım.'],['❤️ İlişkiler','Birine sarıldım.|Biriyle öpüştüm.|Unutulmaz bir öpücük yaşadım.|Kalbim kırıldı.|Âşık oldum.|Birinden hoşlandım.|Birine seni seviyorum dedim.|Biriyle buluşmaya çıktım.|Özel birini kaybettim.|Birine duygularımı itiraf ettim.|Birini affettim.|Birine sürpriz yaptım.|Geçmişten birini özledim.|Hayatıma özel biri girdi.|Biriyle sabaha kadar konuştum.'],['🎉 Sosyal hayat','Çok güldüm.|Yeni arkadaşlar edindim.|Sarhoş oldum.|Konsere gittim.|Dans ettim.|Sinemaya gittim.|Gece kulübüne gittim.|Doyasıya eğlendim.|Birinin evinde kaldım.|24 saat boyunca uyumadım.|48 saat boyunca uyumadım.|Sabaha kadar eğlendim.|Karaoke yaptım.|Unutulmaz bir doğum günü kutladım.|Arkadaşlarımla oyun gecesi yaptım.|Yeni bir yemek denedim.|Canlı bir spor müsabakası izledim.|Plansız bir gece yaşadım.|Çok fazla fotoğraf çektim.|Unutulmaz bir anı biriktirdim.'],['🏆 Başarı','Büyük bir karar aldım.|Yeni şeyler denedim.|Kitap okudum.|Müzeye gittim.|Bir müzik aleti çalmayı öğrendim.|Hayalim gerçek oldu.|Yeni bir beceri kazandım.|Bir korkumu yendim.|Kendi paramı kazandım.|Para biriktirdim.|Yeni bir projeye başladım.|Bir hedefime ulaştım.|Kendimle gurur duydum.|Konfor alanımdan çıktım.|Başarısız olup tekrar denedim.|Yeni bir hobi edindim.|Birisine ilham verdim.|Önemli bir sorumluluk üstlendim.|Kendi başıma bir sorunu çözdüm.|Kendime yatırım yaptım.'],['⚡ Değişim','Spor salonuna gittim.|Saçımı boyattım.|Dövme yaptırdım.|Piercing yaptırdım.|Saç stilimi değiştirdim.|Giyim tarzımı değiştirdim.|Yeni bir spor denedim.|Kötü bir alışkanlığımı bıraktım.|Kendime güzel bir hediye aldım.|Uzun bir yürüyüş yaptım.|Bir gün telefonumdan uzak kaldım.|Kendi rekorumu kırdım.|Yeni bir tarif öğrendim.|Kendime daha fazla zaman ayırdım.|Ertelediğim bir şeyi tamamladım.'],['✨ Duygular','Ağladım.|Bir şeyden pişman oldum.|Mutluluktan ağladım.|Bir hayal kırıklığı yaşadım.|Birine ikinci şans verdim.|Birini hayatımdan çıkardım.|Kendimi yalnız hissettim.|Beklenmedik güzel bir haber aldım.|Bir yabancıya yardım ettim.|Birine teşekkür ettim.|Geçmişimle barıştım.|Kendimi yeniden keşfettim.|Çok zor bir dönemi atlattım.|Hayata bakış açım değişti.|İyi ki yaşamışım dediğim bir an oldu.']].map(([name,s])=>({name,items:s.split('|')}));
-const $=id=>document.getElementById(id);let selected=new Set(),active=0;try{selected=new Set(JSON.parse(localStorage.getItem('year100-2026')||'[]'))}catch{};const rank=n=>n<20?'Sakin Bir Yıl':n<40?'Anı Koleksiyoncusu':n<60?'Hayatın İçinde':n<80?'Başrol Sensin':n<95?'Unutulmaz Bir Yıl':'Efsanevi Yıl';const count=i=>groups[i].items.filter((_,j)=>selected.has(i+'-'+j)).length;function update(){let n=selected.size;
+const $=id=>document.getElementById(id);let selected=new Set(),active=0;try { localStorage.removeItem('year100-2026'); } catch {}
+const rank=n=>n<20?'Sakin Bir Yıl':n<40?'Anı Koleksiyoncusu':n<60?'Hayatın İçinde':n<80?'Başrol Sensin':n<95?'Unutulmaz Bir Yıl':'Efsanevi Yıl';const count=i=>groups[i].items.filter((_,j)=>selected.has(i+'-'+j)).length;function update(){let n=selected.size;
  Array.from($('tabs').children).forEach((b,i)=>b.dataset.total=count(i)+' / '+groups[i].items.length);
  $('amount').textContent=$('tabs').children[active].dataset.total;
- $('score').textContent=n;$('bar').value=n;$('rank').textContent=rank(n);$('stats').replaceChildren(...groups.map((g,i)=>{let d=document.createElement('div');d.className='stat';d.append(g.name, Object.assign(document.createElement('b'),{textContent:count(i)+' / '+g.items.length}));return d}));drawStory();try{localStorage.setItem('year100-2026',JSON.stringify([...selected]))}catch{}}function goToList(){
+ $('score').textContent=n;$('bar').value=n;$('rank').textContent=rank(n);$('stats').replaceChildren(...groups.map((g,i)=>{let d=document.createElement('div');d.className='stat';d.append(g.name, Object.assign(document.createElement('b'),{textContent:count(i)+' / '+g.items.length}));return d}));drawStory();}function goToList(){
  const mobile=matchMedia('(max-width:760px)').matches;
  if(mobile){
   const tabs=$('tabs'), btn=tabs.children[active];
@@ -158,44 +149,44 @@ const $=id=>document.getElementById(id);let selected=new Set(),active=0;try{sele
  const list=$(mobile?'tabs':'list');
  if(list.getBoundingClientRect().top<0) window.scrollBy(0,list.getBoundingClientRect().top-12);
 }
-function render(){ $('tabs').replaceChildren(...groups.map((g,i)=>{let b=document.createElement('button');b.textContent=g.name;b.setAttribute('aria-pressed',i===active);b.onclick=()=>{active=i;render();goToList()};return b}));$('category').textContent=groups[active].name;$('items').replaceChildren(...groups[active].items.map((s,j)=>{let k=active+'-'+j,l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=selected.has(k);c.onchange=()=>{c.checked?selected.add(k):selected.delete(k);update()};l.append(c,document.createTextNode(s));return l}));$('prev').disabled=active===0;$('next').textContent=active===5?'Sonucumu gör':'Sonraki →';update()}$('prev').onclick=()=>{if(active>0){active--;render();goToList()}};$('next').onclick=()=>{if(active<5){active++;render();goToList()}else $('result').scrollIntoView({behavior:'smooth'})};$('reset').onclick=()=>{if(confirm('Tüm işaretler silinsin mi?')){$('fullName').value='';selected.clear();active=0;render();window.scrollTo(0,0)}};$('share').onclick=async()=>{if(!validName())return;let t=`YEAR100 • 2026\n${selected.size}/100 — ${rank(selected.size)}\n`+groups.map((g,i)=>g.name+': '+count(i)+'/'+g.items.length).join('\n')+'\nYEAR100 · '+site;try{if(navigator.share)await navigator.share({title:'YEAR100',text:t});else{await navigator.clipboard.writeText(t);$('message').textContent='Sonuç kopyalandı.'}}catch{$('message').textContent=t}};const card = $('story');
+function render(){ $('tabs').replaceChildren(...groups.map((g,i)=>{let b=document.createElement('button');b.textContent=g.name;b.setAttribute('aria-pressed',i===active);b.onclick=()=>{active=i;render();goToList()};return b}));$('category').textContent=groups[active].name;$('items').replaceChildren(...groups[active].items.map((s,j)=>{let k=active+'-'+j,l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=selected.has(k);c.onchange=()=>{c.checked?selected.add(k):selected.delete(k);update()};l.append(c,document.createTextNode(s));return l}));$('prev').disabled=active===0;$('next').textContent=active===5?'Sonucumu gör':'Sonraki →';update()}$('prev').onclick=()=>{if(active>0){active--;render();goToList()}};$('next').onclick=()=>{if(active<5){active++;render();goToList()}else $('result').scrollIntoView({behavior:'smooth'})};$('reset').onclick=()=>{if(confirm('Tüm işaretler silinsin mi?')){$('fullName').value='';selected.clear();active=0;render();window.scrollTo(0,0)}};$('share').onclick=async()=>{let t=`YEAR100 • 2026\n${selected.size}/100 — ${rank(selected.size)}\n`+groups.map((g,i)=>g.name+': '+count(i)+'/'+g.items.length).join('\n')+'\nCreator @sametkinaz1 · '+site;try{if(navigator.share)await navigator.share({title:'YEAR100',text:t});else{await navigator.clipboard.writeText(t);$('message').textContent='Sonuç kopyalandı.'}}catch{$('message').textContent=t}};const card = $('story');
 const ctx = card.getContext('2d');
-const site = 'https://year100.onrender.com/';
+const site = 'https://year100.vercel.app/';
 // QR for the public site, including the quiet zone.
 const qr = [
  "0000000000000000000000000000000000000",
  "0000000000000000000000000000000000000",
  "0000000000000000000000000000000000000",
  "0000000000000000000000000000000000000",
- "0000111111101111100110111011111110000",
- "0000100000101100001101101010000010000",
- "0000101110100100011100111010111010000",
- "0000101110101111100011000010111010000",
- "0000101110100000110001110010111010000",
- "0000100000100010101001010010000010000",
+ "0000111111100110100111110011111110000",
+ "0000100000100101100001000010000010000",
+ "0000101110101110101010101010111010000",
+ "0000101110101000100011010010111010000",
+ "0000101110101111111100111010111010000",
+ "0000100000101001011110101010000010000",
  "0000111111101010101010101011111110000",
- "0000000000001110011001010000000000000",
- "0000101101110110111011000010010110000",
- "0000010011011010100111111010100010000",
- "0000111110101111101100100001101100000",
- "0000000001001001011100011110000010000",
- "0000001011111110100011000101011000000",
- "0000010100010010110001010110001110000",
- "0000010011111001001001010011001110000",
- "0000100111001110010100010100100100000",
- "0000010011101110000000100001110100000",
- "0000001001000010110001001101011100000",
- "0000100001100001000001000101101000000",
- "0000001001001001100111110000001000000",
- "0000010110100110110101101111111000000",
- "0000000000001111111101101000111110000",
- "0000111111101111010011111010110100000",
- "0000100000101000100010101000110110000",
- "0000101110100010001101101111101010000",
- "0000101110101100111010010001110100000",
- "0000101110101100100111101001001010000",
- "0000100000100001110010001011110100000",
- "0000111111101010101101011011110100000",
+ "0000000000001101010100001000000000000",
+ "0000101111100011001101000011111000000",
+ "0000101010001010100110011010100010000",
+ "0000110110100110100000101100000000000",
+ "0000100001000100001010110000110100000",
+ "0000110111110111100011000101011000000",
+ "0000110001011100011100011011100010000",
+ "0000011111101110111110100101111000000",
+ "0000001111000101010100110100100100000",
+ "0000110111101111001101101100011000000",
+ "0000100001000010100111111011101010000",
+ "0000100001110100000001001101101000000",
+ "0000101101001000101010001101100100000",
+ "0000100011111101100010101111101110000",
+ "0000000000001010011101101000111110000",
+ "0000111111100000111111011010111000000",
+ "0000100000101000010101111000100010000",
+ "0000101110101000001100001111101110000",
+ "0000101110101011000110101100011000000",
+ "0000101110101010111000110111111100000",
+ "0000100000100011011010011011110100000",
+ "0000111111101111011010110110011000000",
  "0000000000000000000000000000000000000",
  "0000000000000000000000000000000000000",
  "0000000000000000000000000000000000000",
@@ -203,7 +194,7 @@ const qr = [
 ];
 
 function drawStory(){
-
+ const name = $('fullName').value.trim().replace(/\s+/g,' ');
  const n = selected.size;
  const text = (value,x,y,size,color='#fff',weight=700,align='left',width=920)=>{
   ctx.fillStyle=color;
@@ -238,7 +229,7 @@ function drawStory(){
  }
  text('YEAR100',78,178,46,'#fff',900);
  text('2026',1002,178,46,'#f7cdad',800,'right');
- text('Benim yılım',540,310,70,'#fff',800,'center');
+ text(name||'Benim yılım',540,310,70,'#fff',800,'center');
  text(n+' / 100',540,535,156,'#fff',900,'center');
  text(rank(n),540,631,54,'#fff4d8',700,'center');
  groups.forEach((g,i)=>{
@@ -249,7 +240,7 @@ function drawStory(){
   if(amount) box(80,y+19,920*amount/g.items.length,13,7,i%2?'#ffb8a0':'#c1a4ff');
  });
  box(56,1500,968,277,44,'#302852');
- text('YEAR100',94,1590,50,'#ffcfac',800,'left',610);
+ text('Creator @sametkinaz1',94,1590,50,'#ffcfac',800,'left',610);
  text('Sen de yılını keşfet',94,1668,41);
  text(site.slice(8),94,1724,32,'#d2c5ff',500);
  const size=Math.floor(236/qr.length);
@@ -261,18 +252,19 @@ function drawStory(){
   if(bit==='1') ctx.fillRect(876-edge/2+x*size,1638-edge/2+y*size,size,size);
  }));
 }
-const field = $('fullName');
-function validName(){
- field.setCustomValidity(/\p{L}/u.test(field.value) ? '' : 'Lütfen adını yaz.');
- return field.reportValidity();
-}
-field.oninput = () => field.setCustomValidity('');
+$('fullName').addEventListener('input',drawStory);
 $('download').onclick=()=>{
- if(!validName())return;
  const a=document.createElement('a');
  a.download='YEAR100-2026.png';
  a.href=card.toDataURL('image/png');
  a.click();
 };
+window.addEventListener('pagehide',()=>{
+ selected.clear();
+ active=0;
+ $('fullName').value='';
+ $('message').textContent='';
+ render();
+});
 render();
 </script></html>
